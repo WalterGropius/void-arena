@@ -16,6 +16,31 @@ A third-person brawler for **Unity 6.6 (URP)**. It combines Batman: Arkham Knigh
    - At startup the texture library generates about 30 maps on worker threads, which takes a moment. HALCYON's boot terminal shows the progress.
 3. The title screen runs an attract mode in which the autopilot fights. Choose **STORY** or **ARCADE**. Esc pauses.
 
+## Linux build
+
+An x86_64 Linux player, for education use. It needs a **licensed** Unity 6000.6.4f1 editor (Personal, Education or Pro) with Linux build support. **This build has not yet been run end to end**, and the player has not been tried on Linux.
+
+**On your own machine** (Linux or macOS, with the editor installed through Unity Hub and *Linux Build Support* added):
+
+```sh
+Tools/build-linux.sh                  # or: UNITY=/path/to/Unity Tools/build-linux.sh
+```
+
+Or choose **Hack & Slash → Build Linux Player** in the editor. The player is written to `Builds/Linux/`.
+
+**On GitHub Actions** ([`linux-build.yml`](.github/workflows/linux-build.yml)):
+
+1. Add the repository secrets `UNITY_EMAIL`, `UNITY_PASSWORD`, and either `UNITY_LICENSE` (the contents of your `.ulf` file, see [GameCI activation](https://game.ci/docs/github/activation)) or `UNITY_SERIAL` (Education and Pro). Never commit them.
+2. Run **Actions → Linux build → Run workflow**, or push a `v*` tag.
+3. Download the `VoidKnight-linux-x86_64` artifact.
+
+**To play it:**
+
+```sh
+mkdir void-knight && tar -xzf VoidKnight-linux-x86_64.tar.gz -C void-knight
+./void-knight/VoidKnight.x86_64
+```
+
 ## Controls
 
 The controls are modelled on Arkham Knight (strike, counter, evade, stun, takedown) and Robo Recall (grab, rip, throw).
